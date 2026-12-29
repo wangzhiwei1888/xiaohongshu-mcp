@@ -4,7 +4,7 @@
 
 ## 范围
 
-配音链路全部在 `scripts/remix_publish.py`：
+视频旁白在 `scripts/remix_publish.py`。单独按文字生成 MP3 用 `scripts/text_to_mp3.py`。二创脚本当前仍只走御姐可控音色：
 
 1. 从笔记文案起草或读取旁白文本
 2. 用 Spark-TTS 生成御姐风中文语音
@@ -240,6 +240,7 @@ ffmpeg -y -i voice_yujie.wav -codec:a libmp3lame -q:a 2 voice_yujie.mp3
 | 串联二创 | `remix_note()` |
 | 发布时带上 AI 声明 | `publish_note()` |
 | 使用说明 | `scripts/README.md` |
+| 文字转 MP3 | `scripts/text_to_mp3.py` |
 
 Go 侧与配音的关系只有发布声明：
 
@@ -289,7 +290,7 @@ Go 侧与配音的关系只有发布声明：
 
 ## 当前限制
 
-1. 音色固定。脚本没有暴露性别、音高、语速开关，也没有声音克隆入口。
+1. 二创脚本音色固定。单独转 MP3 可用 `scripts/text_to_mp3.py`：默认御姐音色，传入 `--ref-audio` 后按参考音频克隆。克隆时性别、音高、语速不生效。
 2. 只处理视频。图文笔记不会生成 `voice_yujie.mp3`。
 3. 旁白时长不跟画面对齐。文本过长时，有原声的成片仍按原视频时长截断；无原声时按较短一边结束。
 4. 每次二创都会重新加载并调用 TTS 命令行，没有常驻推理进程。

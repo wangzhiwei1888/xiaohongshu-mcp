@@ -52,8 +52,30 @@ python3 scripts/remix_publish.py "/path/to/note_dir" \
 
 二创视频带御姐合成旁白，发布时默认勾选「笔记含AI合成内容」。
 
+## 文字转 MP3
+
+只生成音频，不上传。环境与二创脚本共用，需先 `--setup`。
+
+默认御姐音色：
+
+```bash
+python3 scripts/text_to_mp3.py "今天天气一般，我在附近走了一圈。" -o speech.mp3
+```
+
+按参考音频克隆音色：
+
+```bash
+python3 scripts/text_to_mp3.py "要朗读的文字" \
+  --ref-audio "/path/to/ref.m4a" \
+  --ref-text "参考音频里实际说的话" \
+  -o clone.mp3
+```
+
+参考音频请使用本人录音。脚本会去掉开头静音，并截取约 6 秒用于克隆。`--ref-text` 最好写成这 6 秒里实际说的话。克隆模式下性别、音高、语速参数不生效。
+
 ## 测试
 
 ```bash
 python3 scripts/remix_publish_test.py
+python3 scripts/text_to_mp3_test.py
 ```
