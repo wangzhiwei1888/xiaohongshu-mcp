@@ -50,6 +50,10 @@ docker/data/
 docker/images/
 docker/docker-compose.override.yml
 
+# Python 缓存
+__pycache__/
+*.pyc
+
 # 本地分析/调试产物，不进仓库
 debug/
 .worktrees/
